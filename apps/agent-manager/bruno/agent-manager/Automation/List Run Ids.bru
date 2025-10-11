@@ -1,0 +1,18 @@
+meta {
+  name: List Run Ids
+  type: http
+  seq: 0
+}
+
+get {
+  url: {{base_url}}/api/runs/ids
+}
+
+tests {
+  test("Capture first run id", function() {
+    const ids = res.getBody();
+    expect(Array.isArray(ids)).to.equal(true);
+    expect(ids.length).to.be.gte(1);
+    bru.setVar("run_id", ids[0]);
+  });
+}

@@ -1,0 +1,20 @@
+# Node and frontend
+apps/agent-manager/web/node_modules/
+apps/agent-manager/web/dist/
+apps/agent-manager/web/.vite/
+
+# Gradle and build outputs
+apps/agent-manager/.gradle/
+apps/agent-manager/build/
+apps/agent-manager/server/api/build/
+apps/agent-manager/server/api/.gradle/
+apps/agent-manager/server/core/build/
+apps/agent-manager/server/core/.gradle/
+apps/agent-manager/server/testkits/build/
+apps/agent-manager/server/testkits/.gradle/
+
+# CSV data snapshots
+apps/agent-manager/server/api/data/
+
+# macOS
+.DS_Store

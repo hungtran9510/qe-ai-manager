@@ -1,0 +1,33 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:agentmanager;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  jackson:
+    serialization:
+      WRITE_DATES_AS_TIMESTAMPS: false
+  main:
+    allow-bean-definition-overriding: true
+
+logging:
+  level:
+    com.codex.agentmanager: DEBUG
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+agent:
+  security:
+    api-key: ""
+  workspace:
+    progress-directory: ./data

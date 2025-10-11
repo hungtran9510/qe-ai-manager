@@ -1,0 +1,19 @@
+meta {
+  name: Update Job Status
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{base_url}}/api/jobs/{{job_id}}/status
+}
+
+body {
+  {
+    "status": "IN_PROGRESS"
+  }
+}
+
+headers {
+  content-type: application/json
+}

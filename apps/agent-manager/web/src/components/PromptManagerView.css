@@ -1,0 +1,365 @@
+.prompt-manager {
+  background: #0d1117;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  padding: 2rem;
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.tab-bar {
+  display: inline-flex;
+  gap: 0.75rem;
+  background: #111827;
+  border-radius: 9999px;
+  padding: 0.4rem 0.6rem;
+  width: fit-content;
+}
+
+.tab-bar button {
+  background: transparent;
+  color: #94a3b8;
+  border: none;
+  padding: 0.4rem 1.2rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.tab-bar button:hover {
+  color: #f8fafc;
+}
+
+.tab-bar button.active {
+  background: #2563eb;
+  color: #f8fafc;
+}
+
+.tab-bar button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.prompt-manager header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.prompt-manager .description {
+  margin: 0.25rem 0 0;
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+.prompt-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.prompt-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.prompt-form label .helper {
+  font-weight: 400;
+  color: #94a3b8;
+  font-size: 0.85rem;
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.prompt-form label .helper code {
+  background: #0f172a;
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+}
+
+.prompt-form input,
+.prompt-form textarea {
+  background: #111827;
+  border: 1px solid #1e3a8a;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  color: #f8fafc;
+  font-size: 1rem;
+  transition: border-color 0.2s ease;
+}
+
+.prompt-form input:focus,
+.prompt-form textarea:focus {
+  outline: none;
+  border-color: #6366f1;
+}
+
+.test-commands {
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  padding: 1rem 1.25rem 1.25rem;
+  background: #111827;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.test-commands legend {
+  padding: 0 0.5rem;
+  font-weight: 700;
+  color: #cbd5f5;
+}
+
+.test-commands .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.error {
+  color: #f87171;
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.actions button,
+.run-actions button {
+  background: #6366f1;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.actions button[disabled],
+.run-actions button[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.actions button:hover:not([disabled]),
+.run-actions button:hover:not([disabled]) {
+  background: #4f46e5;
+}
+
+.run-status {
+  border-top: 1px solid #1f2937;
+  padding-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.run-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.run-header h3 {
+  margin: 0;
+}
+
+.status {
+  margin: 0.25rem 0 0;
+  color: #93c5fd;
+}
+
+.progress-path {
+  margin: 0;
+  color: #38bdf8;
+}
+
+.job-board .job-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.job-board .job-cards li {
+  border: 1px solid #1f2937;
+  border-radius: 10px;
+  background: #111827;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.job-board .job-cards li[data-status='COMPLETED'] {
+  border-color: rgba(34, 197, 94, 0.6);
+}
+
+.job-board .job-cards li[data-status='IN_PROGRESS'] {
+  border-color: rgba(59, 130, 246, 0.6);
+}
+
+.job-board .job-cards header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.job-board .api-hint {
+  margin-top: 0.75rem;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.job-board code {
+  background: #0f172a;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+}
+
+.manual-task-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.manual-task {
+  border: 1px solid #1f2937;
+  border-radius: 10px;
+  background: #111827;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.manual-task header {
+  display: flex;
+  gap: 1rem;
+}
+
+.badge {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  background: #1e3a8a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.title {
+  margin: 0 0 0.3rem;
+  font-weight: 600;
+}
+
+.meta {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.manual-task pre {
+  margin: 0;
+  background: #0f172a;
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+}
+
+.task-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.task-actions button {
+  background: #38bdf8;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  color: #0f172a;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.task-actions button:hover {
+  background: #0ea5e9;
+}
+
+.notifications {
+  border-top: 1px solid #1f2937;
+  padding-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.notifications h4 {
+  margin: 0;
+}
+
+.notifications ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.notifications li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.notifications .time {
+  color: #60a5fa;
+  font-size: 0.85rem;
+  min-width: 4rem;
+}
+
+.notifications .message {
+  flex: 1;
+}
+
+.empty {
+  margin: 0;
+  color: #94a3b8;
+}
+
+@media (max-width: 768px) {
+  .prompt-manager {
+    padding: 1.5rem;
+  }
+
+  .run-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
