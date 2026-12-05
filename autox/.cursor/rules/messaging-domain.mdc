@@ -1,0 +1,24 @@
+---
+description: Domain invariants and testing conventions for Conversational Messaging Service (CMMS) and Mini-App (CMMA)
+globs:
+  - "**/messaging-service/**"
+  - "**/tests/**/messaging*"
+  - "**/tests/**/cmma*"
+alwaysApply: false
+---
+
+# Conversational Messaging Domain Rules
+
+When modifying or testing CMMS/CMMA code:
+
+1. **OpenAPI & Domain Invariants:**
+   - `sender.name` must only be present when `sender.type === 'AGENT'`.
+   - `receipts` must only be present when `sender.type === 'CUSTOMER'`.
+   - `PATCH /conversations/{id}/cursors` must be forward-only (regression no-op).
+   - `GET /conversations/unread-status` must only count unread `AGENT` or `VIRTUAL_ASSISTANT` messages in `OPEN` conversations.
+   - `POST /conversations/{id}/handover` requires `contactcntr:conversations:assist_svc` scope and returns `202 Accepted`.
+
+2. **Test Isolation & Teardown:**
+   - Never bind automated Playwright tests to port `8090` (reserved for `npm run mock:messaging` manual/Bruno demos). Use distinct ports (`8091`, `8092`, `8093`, etc.).
+   - Always call `shutdown()` in `test.afterAll` to clear VA timers and close open SSE streams.
+   - Reset DB state with `seed()` in `test.beforeEach`.

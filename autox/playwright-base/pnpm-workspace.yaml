@@ -1,0 +1,9 @@
+# pnpm workspace configuration
+# Single-package project (not a monorepo)
+packages: []
+
+allowBuilds:
+  oracledb: true
+  cpu-features: true
+  ssh2: true
+  sharp: true

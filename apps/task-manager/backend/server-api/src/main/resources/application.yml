@@ -1,0 +1,17 @@
+server:
+  port: 8099
+
+agent:
+  manager:
+    data-directory: server/api/data
+
+spring:
+  jackson:
+    serialization:
+      indent-output: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

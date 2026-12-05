@@ -16,3 +16,9 @@ export class ConfluenceError extends AssistantError {
     super(message, 'CONFLUENCE_ERROR', cause);
   }
 }
+
+export class DependencyError extends AssistantError {
+  constructor(message: string, cause?: unknown) {
+    super(message, 'DEPENDENCY_ERROR', cause);
+  }
+}

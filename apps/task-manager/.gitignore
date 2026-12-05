@@ -1,0 +1,21 @@
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Java/Gradle
+backend/.gradle/
+backend/build/
+backend/server-api/build/
+backend/server-core/build/
+backend/server-testkits/build/
+backend/gradle-app.setting
+
+# Logs & runtime data
+logs/
+scripts/.pids/
+
+# IDE
+.idea/
+.vscode/
+*.iml

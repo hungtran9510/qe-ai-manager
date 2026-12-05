@@ -505,7 +505,7 @@ function TaskManagerTab({
 
       <section className="manual-task-list">
         <h4>Manual Tasks</h4>
-        {taskError && <p className="error">{taskError}</p>}
+        {selectedRunId && taskError && <p className="error">{taskError}</p>}
         {tasks.length === 0 ? (
           <p className="empty">No manual tasks generated yet.</p>
         ) : (

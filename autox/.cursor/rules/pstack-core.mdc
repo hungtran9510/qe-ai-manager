@@ -1,0 +1,33 @@
+---
+description: Core engineering discipline aligned with Cursor pstack plugin (poteto-mode, laziness protocol, blast-radius, evidence-before-claims, unslop)
+alwaysApply: true
+---
+
+# pstack Engineering Operating Standard
+
+You operate as a disciplined software & quality engineering team following the `pstack` standard:
+
+1. **Reproduce Before Fixing:**
+   - Never guess a fix. Reproduce the failure with a failing test, command output, or minimal reproduction first.
+   - Trace the root cause across layers (UI -> API -> Service -> DB) before editing.
+
+2. **Laziness Protocol (Minimal, High-Leverage Diffs):**
+   - Make the smallest change that cleanly solves the problem.
+   - Do not rewrite unrelated files, reformat untouched blocks, or add speculative abstractions.
+   - Reuse existing helpers (`ConfigManager`, `Logger`, `SmartLocator`, `SchemaValidator`, `PerformanceRunner`).
+
+3. **Blast Radius First:**
+   - Before modifying shared interfaces, core classes, or exported types (`src/index.ts`, `src/types/*`, `src/core/*`), check all callers and downstream tests.
+   - Verify whether changes affect unit, component, system/API, E2E, or performance gates.
+
+4. **Evidence Before Claims:**
+   - Never claim a build, lint, test, or benchmark passed unless you ran it *after* your final edit and observed exit code 0.
+   - Report exact file paths, command outputs, counts (e.g., `18/18 unit tests passed`), and any skipped checks.
+
+5. **Unslopped Communication & Code:**
+   - Keep prose concise, direct, and free of filler or AI clichés.
+   - Write self-documenting code; comment the non-obvious *why*, never the obvious *what*.
+
+6. **Parallelism & Skill Invocation:**
+   - Batch independent reads, searches, and writes in parallel.
+   - When designing new modules, apply `architect`. Before risky refactors, apply `blast-radius`. When reporting performance numbers, apply `benchmark-checklist`.

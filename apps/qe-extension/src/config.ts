@@ -27,6 +27,13 @@ export interface AssistantSettings {
   confluence: ConfluenceSettings;
   qtest: QTestSettings;
   saveMultipleFiles: boolean;
+  browser: BrowserAutomationSettings;
+}
+
+export interface BrowserAutomationSettings {
+  executablePath?: string;
+  defaultUrl?: string;
+  captureDirectory?: string;
 }
 
 const ENV_MAP: Record<string, string | undefined> = {
@@ -40,7 +47,10 @@ const ENV_MAP: Record<string, string | undefined> = {
   qTestUrl: process.env.QTEST_URL,
   qTestProjectId: process.env.QTEST_PROJECT_ID,
   qTestModuleId: process.env.QTEST_MODULE_ID,
-  saveMultipleFiles: process.env.CBX_QE_SAVE_MULTIPLE_FILES
+  saveMultipleFiles: process.env.CBX_QE_SAVE_MULTIPLE_FILES,
+  browserExecutablePath: process.env.CBX_QE_BROWSER_EXECUTABLE,
+  browserDefaultUrl: process.env.CBX_QE_BROWSER_DEFAULT_URL,
+  browserCaptureDirectory: process.env.CBX_QE_BROWSER_CAPTURE_DIR
 };
 
 function getConfiguration(): WorkspaceConfiguration | undefined {
@@ -128,8 +138,18 @@ export function getAssistantSettings(): AssistantSettings {
       projectId: readStringSetting('qTestProjectId', ''),
       moduleId: readStringSetting('qTestModuleId', '')
     },
-    saveMultipleFiles: readBooleanSetting('saveMultipleFiles', false)
+    saveMultipleFiles: readBooleanSetting('saveMultipleFiles', false),
+    browser: {
+      executablePath: resolveOptionalString(readStringSetting('browserExecutablePath', '')),
+      defaultUrl: resolveOptionalString(readStringSetting('browserDefaultUrl', 'https://www.google.com')),
+      captureDirectory: resolveOptionalString(readStringSetting('browserCaptureDirectory', ''))
+    }
   };
+}
+
+function resolveOptionalString(value: string): string | undefined {
+  const trimmed = value.trim();
+  return trimmed.length > 0 ? trimmed : undefined;
 }
 
 export function getPrimarySpaceKey(settings?: AssistantSettings): string | undefined {

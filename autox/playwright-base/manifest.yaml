@@ -1,0 +1,94 @@
+application:
+  appName: 'autox-playwright-base'
+  labels:
+    costCentre: A1244
+  pipeline:
+    githubReleaseBranch: 'main'
+  regressionTests:
+    platform: eks
+    enabled: true
+    buildEnvironment:
+      image: hungtran-x-build-env:15.11.46
+      containerMemory: '8Gi'
+      containerCpu: '2'
+    testEnv:
+      image: autox-node-playwright-env:15.6.64
+      containerMemory: '8Gi'
+      containerCpu: '4'
+#pipeline:
+#  template:
+#    identifier: testingapplicationregressionnonprod
+#    templateInputs:
+#      stages:
+#        - stage:
+#            identifier: Run_on_Delegate
+#            type: Custom
+#            spec:
+#              execution:
+#                steps:
+#                  - step:
+#                      type: ShellScript
+#                      identifier: Get_Manifest
+#                      spec:
+#                        environmentVariables:
+#                          - name: BUILD_ENV_CONTAINER_IMAGE
+#                            type: String
+#                            value: hungtran-x-build-env:15.1.9
+#                          - name: BUILD_ENV_CONTAINER_MEMORY
+#                            type: String
+#                            value: "8Gi"
+#                          - name: BUILD_ENV_CONTAINER_CPU
+#                            type: String
+#                            value: "2"
+#                          - name: TEST_ENV_CONTAINER_IMAGE
+#                            type: String
+#                            value: autox-node-playwright-env:15.6.70
+#                          - name: TEST_ENV_CONTAINER_MEMORY
+#                            type: String
+#                            value: "8Gi"
+#                          - name: TEST_ENV_CONTAINER_CPU
+#                            type: String
+#                            value: "4"
+#        - stage:
+#            identifier: Yarn_Test_Run
+#            type: CI
+#            variables:
+#              - name: TEST_SCRIPT
+#                type: String
+#                value: autox
+#              - name: DB_PROPERTY_FILE_LOCATION
+#                type: String
+#                value: ""
+#              - name: POSTGRES_USERNAME
+#                type: Secret
+#                value: ""
+#              - name: POSTGRES_PASSWORD
+#                type: Secret
+#                value: ""
+#        - stage:
+#            identifier: Gradle_Test_Run
+#            type: CI
+#            variables:
+#              - name: REGRESSION_TEST_FUNCTION
+#                type: String
+#                value: ""
+#              - name: TEST_ENVIRONMENT
+#                type: String
+#                value: ""
+#              - name: TEST_SUITE_PATH
+#                type: String
+#                value: ""
+#      variables:
+#        - name: CLUSTER_NAME
+#          type: String
+#          default: default
+#          value: default
+#  properties:
+#    ci:
+#      codebase:
+#        repoName: autox-playwright-base
+#        connectorRef: githubeksnonprod
+#        build:
+#          type: branch
+#          spec:
+#            branch: main

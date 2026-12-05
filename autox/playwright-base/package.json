@@ -1,0 +1,36 @@
+{
+  "version": "1.0.0",
+  "name": "test-me",
+  "description": "To be used with @hungtran/autox-playwright package for the development of automation testing for HungTran",
+  "type": "module",
+  "main": "index.js",
+  "packageManager": "pnpm@11.22.0",
+  "repository": "https://github.aus.thenational.com/QE/autox-playwright-base.git",
+  "keywords": [],
+  "license": "ISC",
+  "author": "HungTran QE team",
+  "private": true,
+  "scripts": {
+    "autox:ci": "pnpm ci:i && pnpm ci:build && pnpm ci:test",
+    "autox": "pnpm i && pnpm build && pnpm test",
+    "i": "pnpm clean && pnpm install",
+    "build": "rm -rf ./build && tsc -p tsconfig.json",
+    "ci:i": "pnpm install --frozen-lockfile",
+    "ci:build": "tsc -p tsconfig.json",
+    "test": "pnpm clean:allure && TARGET=local pnpm playwright test --config config/conf_example.ts",
+    "test:ui": "pnpm clean:allure && TARGET=local pnpm playwright test --ui --debug --config config/conf_example.ts",
+    "init": "pnpm dlx playwright install --with-deps",
+    "ci:test": "TARGET=local pnpm playwright test --config config/conf_example.ts",
+    "clean": "rm -rf ./node_modules/@hungtran",
+    "clean:allure": "rm -rf ./build/logs/*/allure/*"
+  },
+  "devDependencies": {
+    "@applitools/eyes-playwright": "1.48.1",
+    "@hungtran/autox-playwright": "3.3.18",
+    "lodash.merge": "4.6.2",
+    "moment": "2.31.0",
+    "moment-business-days": "1.2.0",
+    "ts-node": "10.9.2",
+    "typescript": "5.5.3"
+  }
+}

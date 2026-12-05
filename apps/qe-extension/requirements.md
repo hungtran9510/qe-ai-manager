@@ -24,6 +24,7 @@ CBX QE Assistant v1.3.0 is a VS Code extension that integrates Confluence and qT
 - Amazon Q API Integration: HTTP server with REST endpoints for AI agents.
 - CSV to qTest Conversion: Batch test case creation with validation.
 - Prompts Management: Clean and organize Amazon Q custom annotations.
+- Browser Automation: Launch Chrome/Chromium sessions and capture DOM snapshots for AI-assisted locator generation.
 
 ## Architecture
 ### Core Components
@@ -68,6 +69,7 @@ CBX QE Assistant
 - Confluence: Personal Access Token required.
 - qTest: API Token and Project/Module IDs required.
 - Amazon Q: AWS account with Amazon Q access.
+- Playwright: Bundled dependency used to launch Chromium/Chrome for DOM capture workflows.
 
 ### Development Tools
 ```
@@ -118,6 +120,7 @@ cbx-qe-assistant-minimal/
 |-- .vscode-test/                 # VS Code test environment
 |-- src/                          # Source code
 |   |-- extension.ts              # Main extension entry point
+|   |-- browserSession.ts         # Playwright-based browser session management
 |   |-- server.ts                 # HTTP server implementation
 |   `-- cli.ts                    # Command-line interface
 |-- test/                         # Test files

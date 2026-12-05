@@ -5,6 +5,10 @@
   "version": "1.3.0",
   "publisher": "hungtran",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hungtran9510/qe-extension.git"
+  },
   "type": "commonjs",
   "main": "./out/src/extension.js",
   "scripts": {
@@ -28,6 +32,9 @@
   "activationEvents": [
     "onCommand:cbx-qe-assistant.createConfluencePage",
     "onCommand:cbx-qe-assistant.migrateMarkdownToConfluence",
+    "onCommand:cbx-qe-assistant.launchBrowserSession",
+    "onCommand:cbx-qe-assistant.captureDomSnapshot",
+    "onCommand:cbx-qe-assistant.closeBrowserSession",
     "onStartupFinished"
   ],
   "contributes": {
@@ -40,6 +47,21 @@
       {
         "command": "cbx-qe-assistant.migrateMarkdownToConfluence",
         "title": "CBX QE Assistant: Migrate Markdown to Confluence",
+        "category": "CBX QE Assistant"
+      },
+      {
+        "command": "cbx-qe-assistant.launchBrowserSession",
+        "title": "CBX QE Assistant: Launch Automation Browser",
+        "category": "CBX QE Assistant"
+      },
+      {
+        "command": "cbx-qe-assistant.captureDomSnapshot",
+        "title": "CBX QE Assistant: Capture DOM Snapshot",
+        "category": "CBX QE Assistant"
+      },
+      {
+        "command": "cbx-qe-assistant.closeBrowserSession",
+        "title": "CBX QE Assistant: Close Automation Browser",
         "category": "CBX QE Assistant"
       }
     ],
@@ -111,6 +133,21 @@
           "type": "number",
           "default": 3,
           "description": "Maximum number of Confluence results to return from a search."
+        },
+        "cbx-qe-assistant.browserExecutablePath": {
+          "type": "string",
+          "default": "",
+          "description": "Absolute path to a Chrome or Chromium executable to use for DOM capture sessions. Leave empty to use the Playwright-managed browser."
+        },
+        "cbx-qe-assistant.browserDefaultUrl": {
+          "type": "string",
+          "default": "https://www.google.com",
+          "description": "Default URL opened when launching the automation browser session."
+        },
+        "cbx-qe-assistant.browserCaptureDirectory": {
+          "type": "string",
+          "default": "",
+          "description": "Directory where DOM snapshot files are saved by default. Relative paths are resolved against the first workspace folder."
         }
       }
     }
@@ -137,6 +174,7 @@
   "dependencies": {
     "marked": "^16.3.0",
     "node-fetch": "^2.7.0",
+    "playwright": "^1.55.1",
     "yargs": "^18.0.0"
   },
   "bin": {

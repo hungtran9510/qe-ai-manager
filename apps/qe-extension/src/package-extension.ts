@@ -3,7 +3,7 @@ import path from 'path';
 
 function main(): void {
   const root = path.resolve(__dirname, '..', '..');
-  execSync('npx vsce package --no-dependencies', {
+  execSync('npx vsce package', {
     cwd: root,
     stdio: 'inherit'
   });

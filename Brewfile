@@ -1,0 +1,36 @@
+brew "git"
+brew "wget"
+brew "gnupg"
+brew "openssl@3"
+brew "jq"
+brew "fzf"
+brew "direnv"
+brew "mas"
+
+# Dev tools
+brew "openjdk@21"
+brew "maven"
+brew "gradle"
+brew "sdkman-cli"
+brew "node@20"
+brew "pnpm"
+brew "yarn"
+brew "python@3.12"
+brew "poetry"
+brew "docker"
+brew "colima"
+brew "postgresql@16"
+
+# CLI quality-of-life
+brew "ripgrep"
+brew "bat"
+brew "htop"
+
+# GUI casks
+cask "visual-studio-code"
+cask "intellij-idea-ce"
+cask "warp"
+cask "raycast"
+cask "postman"
+cask "cursor"
+cask "docker"
