@@ -13,10 +13,10 @@ When writing or reviewing tests in `autox-node/tests/**`:
    - Use relative routes from `ROUTES` (`tests/support/messagingTestData.ts`) with `qe.ui.openWebsite(ROUTES.MINIAPP)` and `qe.api.get(ROUTES.HEALTH)`.
    - Use `createTestTokens()`, `TIMEOUTS` (`FrameworkTimeouts` / `qe.timeouts`), `SEEDED_DATA`, and `TEST_PROMPTS` instead of inline magic strings/numbers (never hardcode `timeout: 5000`).
 
-2. **Use Framework Fixtures & Facades**:
-   - Import `{ test, expect }` from `src/core/BaseTest`.
-   - Use `qe` (`qe.ui`, `qe.wait`, `qe.api`, `qe.data`, `qe.transaction`, `qe.ally`, `qe.report`) or `apiHelper`.
-   - Validate API responses with `ApiResponseValidator.assertStatusCode` + `HttpStatusCodes` + `ApiResponseValidator.assertJsonSchema` for contract verification.
+2. **Use POM, Service Objects & Given/When/Then**:
+   - Encapsulate UI locators, actions, and page-level assertions inside Page Object classes (`ChatMiniAppPage` extending `BasePage`, e.g. `launchMiniApp()`, `createNewChat()`, `expectMessageCount()`). Never call `page.locator(...)` in spec files.
+   - Encapsulate API endpoints inside Service Objects (`MessagingApiClient` wrapping `ApiHelper`), and validate responses with `ApiResponseValidator.assertStatusCode` + `HttpStatusCodes` + `ApiResponseValidator.assertJsonSchema`.
+   - Structure every test with clear `// Given`, `// When`, `// Then` blocks matching manual test behavior.
 
 3. **Data-Driven & Repositories**:
    - Store shared UI locators in `tests/_objects/*.properties`, SQL templates in `tests/_queries/*.properties`, and tabular test scenarios in `tests/_data/*.csv`.
