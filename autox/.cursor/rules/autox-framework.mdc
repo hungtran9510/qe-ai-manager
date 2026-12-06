@@ -10,12 +10,12 @@ When writing or reviewing tests in `autox-node/tests/**`:
 
 1. **No Hardcoded URLs, Ports, or Tokens**:
    - Start test servers via `setupMessagingTestServer()` from `tests/support/testServerLifecycle.ts` (reads `config/env/<TARGET>.properties`).
-   - Use relative routes from `ROUTES` (`tests/support/messagingTestData.ts`) with `qe.uiActions.openWebsite(ROUTES.MINIAPP)` and `qe.api.get(ROUTES.HEALTH)`.
+   - Use relative routes from `ROUTES` (`tests/support/messagingTestData.ts`) with `qe.ui.openWebsite(ROUTES.MINIAPP)` and `qe.api.get(ROUTES.HEALTH)`.
    - Use `createTestTokens()`, `TIMEOUTS`, `SEEDED_DATA`, and `TEST_PROMPTS` instead of inline magic strings/numbers.
 
 2. **Use Framework Fixtures & Facades**:
    - Import `{ test, expect }` from `src/core/BaseTest`.
-   - Use `qe` (`qe.ui`, `qe.uiActions`, `qe.uiChecks`, `qe.wait`, `qe.api`, `qe.data`, `qe.transaction`, `qe.ally`, `qe.report`) or `apiHelper`.
+   - Use `qe` (`qe.ui`, `qe.wait`, `qe.api`, `qe.data`, `qe.transaction`, `qe.ally`, `qe.report`) or `apiHelper`.
    - Validate API responses with `ApiResponseValidator.assertStatusCode` + `HttpStatusCodes` + `ApiResponseValidator.assertJsonSchema` for contract verification.
 
 3. **Data-Driven & Repositories**:

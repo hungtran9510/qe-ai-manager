@@ -19,7 +19,7 @@ Use this skill when creating or updating test suites in `autox-node/tests/`.
 
 3. **Framework APIs (`qe.*` & `ApiHelper`)**
    - Import `{ test, expect }` from `../../src/core/BaseTest`.
-   - Use `qe.uiActions.openWebsite(ROUTES.MINIAPP)`, `qe.wait.forDisplayed(...)`, `qe.ui.click(...)`, `qe.ui.setText(...)`, `qe.uiChecks.checkEqualsTextData(...)`.
+   - Use `qe.ui.openWebsite(ROUTES.MINIAPP)`, `qe.wait.forDisplayed(...)`, `qe.ui.click(...)`, `qe.ui.setText(...)`, `qe.ui.checkEqualsTextData(...)`.
    - For API tests, use `apiHelper` or `qe.api` + `ApiResponseValidator.assertStatusCode` + `HttpStatusCodes` + `ApiResponseValidator.assertJsonSchema`.
    - For SLA & Accessibility, wrap critical flows with `qe.transaction.start/end` and `await qe.ally.runScan(...)`.
 
