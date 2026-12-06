@@ -10,7 +10,7 @@ Use this skill when creating or updating test suites in `autox-node/tests/`.
 ## Checklist
 
 1. **Environment & Server Lifecycle**
-   - Call `setupMessagingTestServer()` from `tests/support/testServerLifecycle.ts` in `beforeAll` (loads `config/env/<TARGET>.properties` where `TARGET` defaults to `local`, and starts mock server only when `USE_MOCK !== 'false'`).
+   - Server lifecycle and `config/env/<TARGET>.properties` loading are handled once in `tests/support/globalSetup.ts` / `globalTeardown.ts` (starts mock server only when `USE_MOCK !== 'false'`).
    - Never hardcode `http://127.0.0.1:<port>` or `PORT = ...` inside spec files.
 
 2. **Shared Test Data & Constants**
