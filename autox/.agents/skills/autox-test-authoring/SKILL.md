@@ -17,10 +17,11 @@ Use this skill when creating or updating test suites in `autox-node/tests/`.
    - Reuse `ROUTES`, `TIMEOUTS` (`FrameworkTimeouts` / `qe.timeouts`), `TEST_BRAND`, `SEEDED_DATA`, `TEST_PROMPTS`, and `createTestTokens()` from `tests/support/messagingTestData.ts` (never hardcode `timeout: 5000`).
    - For multi-row scenarios, add a CSV in `tests/_data/` and iterate with `qe.data.setAllData(...)` and `qe.data.setTestData(rowIndex)`.
 
-3. **POM, Service Objects & Given/When/Then**
+3. **Unified `qe.*` API + POM + Given/When/Then**
    - Import `{ test, expect }` from `../../src/core/BaseTest`.
-   - Put all UI locators, actions, and assertions inside Page Objects (`ChatMiniAppPage` extending `BasePage`: `launchMiniApp()`, `createNewChat()`, `sendMessage()`, `expectMessageCount()`). Never use `page.locator(...)` in spec files.
-   - Put API endpoints inside Service Objects (`MessagingApiClient`) + validate with `ApiResponseValidator.assertStatusCode`, `HttpStatusCodes`, and `ApiResponseValidator.assertJsonSchema`.
+   - Standardize on `qe.ui`, `qe.wait`, `qe.mobile`, `qe.api`, `qe.data` both in tests and inside `BasePage` subclasses (`this.qe.ui.*`, `this.qe.wait.*`, `this.qe.mobile.*`).
+   - Put all UI locators, actions, and assertions inside Page Objects (`tests/pages/ChatMiniAppPage.ts` extending `BasePage`). Never use `page.locator(...)` in spec files.
+   - Put API endpoints inside Service Objects (`MessagingApiClient` wrapping `qe.api`) + validate with `ApiResponseValidator.assertStatusCode`, `HttpStatusCodes`, and `ApiResponseValidator.assertJsonSchema`.
    - Structure every test case with `// Given`, `// When`, `// Then` comments.
    - For SLA & Accessibility, wrap critical flows with `qe.transaction.start/end` and `await qe.ally.runScan(...)`.
 
