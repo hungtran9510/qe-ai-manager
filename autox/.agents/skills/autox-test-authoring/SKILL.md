@@ -14,7 +14,7 @@ Use this skill when creating or updating test suites in `autox-node/tests/`.
    - Never hardcode `http://127.0.0.1:<port>` or `PORT = ...` inside spec files.
 
 2. **Shared Test Data & Constants**
-   - Reuse `ROUTES`, `TIMEOUTS`, `TEST_BRAND`, `SEEDED_DATA`, `TEST_PROMPTS`, and `createTestTokens()` from `tests/support/messagingTestData.ts`.
+   - Reuse `ROUTES`, `TIMEOUTS` (`FrameworkTimeouts` / `qe.timeouts`), `TEST_BRAND`, `SEEDED_DATA`, `TEST_PROMPTS`, and `createTestTokens()` from `tests/support/messagingTestData.ts` (never hardcode `timeout: 5000`).
    - For multi-row scenarios, add a CSV in `tests/_data/` and iterate with `qe.data.setAllData(...)` and `qe.data.setTestData(rowIndex)`.
 
 3. **Framework APIs (`qe.*` & `ApiHelper`)**
