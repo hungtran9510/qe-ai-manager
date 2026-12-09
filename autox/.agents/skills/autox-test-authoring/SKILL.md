@@ -10,12 +10,12 @@ Use this skill when creating or updating test suites in `autox-node/tests/`.
 ## Checklist
 
 1. **Environment & Server Lifecycle**
-   - Server lifecycle and `config/env/<TARGET>.properties` loading are handled once in `tests/support/globalSetup.ts` / `globalTeardown.ts` (starts mock server only when `USE_MOCK !== 'false'`).
+   - Server lifecycle and `config/env/<TARGET>.properties` loading are handled once in `tests/hooks/globalSetup.ts` / `globalTeardown.ts` (starts mock server only when `USE_MOCK !== 'false'`).
    - Never hardcode `http://127.0.0.1:<port>` or `PORT = ...` inside spec files.
 
 2. **Shared Test Data & Constants**
-   - Reuse `ROUTES`, `TIMEOUTS` (`FrameworkTimeouts` / `qe.timeouts`), `TEST_BRAND`, `SEEDED_DATA`, `TEST_PROMPTS`, and `createTestTokens()` from `tests/support/messagingTestData.ts` (never hardcode `timeout: 5000`).
-   - For multi-row scenarios, add a CSV in `tests/_data/` and iterate with `qe.data.setAllData(...)` and `qe.data.setTestData(rowIndex)`.
+   - Reuse `ROUTES`, `TIMEOUTS` (`FrameworkTimeouts` / `qe.timeouts`), `TEST_BRAND`, `SEEDED_DATA`, `TEST_PROMPTS`, and `createTestTokens()` from `tests/data/messagingTestData.ts` (never hardcode `timeout: 5000`).
+   - For multi-row scenarios, add a CSV in `tests/data/` and iterate with `qe.data.setAllData(...)` and `qe.data.setTestData(rowIndex)`.
 
 3. **Unified `qe.*` API + POM (`Page` / `Screen` / `Api`) + Given/When/Then**
    - Import `{ test }` from `../../src/core/BaseTest`.
